@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Lab HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            background: purple;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: violet;
+        }
+        #box {
+            width: 100px;
+            height: 100px;
+            background: cyan;
+            margin: 20px auto;
+            transition: 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧪 HTML Test Lab</h1>
+    <p>Klik tombol buat eksperimen 😈</p>
+
+    <button onclick="changeText()">Ganti Text</button>
+    <button onclick="changeColor()">Ubah Warna Box</button>
+    <button onclick="moveBox()">Gerakin Box</button>
+
+    <h2 id="text">Halo bro 😎</h2>
+
+    <div id="box"></div>
+
+    <script>
+        function changeText() {
+            document.getElementById("text").innerText = "Waduh berubah njir 🤣";
+        }
+
+        function changeColor() {
+            let box = document.getElementById("box");
+            let randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+            box.style.background = randomColor;
+        }
+
+        function moveBox() {
+            let box = document.getElementById("box");
+            let randomX = Math.random() * 200 - 100;
+            let randomY = Math.random() * 200 - 100;
+            box.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+    </script>
+
+</body>
+</html>
